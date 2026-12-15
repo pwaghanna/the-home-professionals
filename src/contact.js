@@ -7,6 +7,12 @@ const thanks = document.getElementById('thanks');
 const error = document.getElementById('form-error');
 const button = form.querySelector('button[type="submit"]');
 
+// Preselect the package when arriving from a "Book this package" button.
+const wanted = new URLSearchParams(location.search).get('package');
+if (wanted && [...form.elements.service.options].some((o) => o.value === wanted)) {
+  form.elements.service.value = wanted;
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   error.hidden = true;
