@@ -1,0 +1,7 @@
+node_modules
+dist
+.netlify
+.env*
+.claude
+# Full-size originals: kept on this computer only
+photos-original

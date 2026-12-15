@@ -1,0 +1,36 @@
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:#45206E}a:hover{color:#B21F66}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes words{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-1.2em)}40%,56%{transform:translateY(-2.4em)}60%,76%{transform:translateY(-3.6em)}80%,96%{transform:translateY(-4.8em)}100%{transform:translateY(-6em)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,95,162,.6)}70%{box-shadow:0 0 0 12px rgba(255,95,162,0)}100%{box-shadow:0 0 0 0 rgba(255,95,162,0)}}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+.float{animation:floaty 7s ease-in-out infinite}
+.float2{animation:floaty 9s ease-in-out -3s infinite}
+.spin{animation:spin 20s linear infinite}
+.wiggle{animation:wiggle 6s ease-in-out infinite}
+.pulse{animation:pulse 2.2s infinite}
+.lift{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.lift:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 24px 48px -22px rgba(38,15,58,.5)}
+.lift:hover .arrow{transform:translateX(6px)}
+.arrow{transition:transform .3s}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(38,15,58,.7)}
+.chip{transition:background .2s,color .2s,transform .2s}
+.chip:hover{background:#45206E!important;color:#FFFFFF!important;transform:translateY(-2px)}
+.navlink{position:relative}
+.navlink::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:100%;border-radius:3px;background:#FF5FA2;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.navlink:hover::after{transform:scaleX(1)}
+.hl{background:linear-gradient(transparent 58%,#FFC1DB 58%,#FFC1DB 90%,transparent 90%);padding:0 .08em}
+.marquee{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.words{display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom}
+.words>span{display:flex;flex-direction:column;animation:words 11s cubic-bezier(.7,0,.3,1) infinite}
+.words>span>span{height:1.2em;line-height:1.2em}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
