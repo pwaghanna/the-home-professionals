@@ -11,7 +11,7 @@ a{color:#45206E}a:hover{color:#B21F66}
 @keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg)}}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}
-@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 200px}}
 .float{animation:floaty 7s ease-in-out infinite}
 .float2{animation:floaty 9s ease-in-out -3s infinite}
 .spin{animation:spin 20s linear infinite}
