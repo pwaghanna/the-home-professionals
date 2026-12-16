@@ -4,3 +4,21 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Keep the free Netlify address out of search results
+[[redirects]]
+  from = "https://tubular-hamster-d36c6e.netlify.app/*"
+  to = "https://thehomeprofessionals.com.au/:splat"
+  status = 301
+  force = true
+
+# File names in /assets change with every edit, so browsers can keep them
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
