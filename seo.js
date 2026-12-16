@@ -17,10 +17,10 @@ const SUBURBS = [
 
 // [name, anchor, hours per visit, description, { visit type: price }]
 const PACKAGES = [
-  ['Essential Home Care', 'essential', 3, 'Regular house cleaning and upkeep: dusting, vacuuming, mopping, kitchen, bathroom and bedrooms.', { Weekly: 189, Fortnightly: 199, 'Individual visit': 219 }],
-  ['Home Refresh', 'refresh', 4, 'Everything in Essential Home Care plus linen, laundry folding, appliance exteriors and extra living areas.', { Weekly: 249, Fortnightly: 265, 'Individual visit': 289 }],
-  ['Home Organisation', 'organisation', 4, 'Decluttering and organising wardrobes, pantries, children’s rooms, linen and storage.', { Quarterly: 299, 'Individual visit': 329 }],
-  ['Personal Concierge', 'concierge', 3, 'Shopping, errands, bookings, household paperwork and guest preparation.', { Weekly: 205, Fortnightly: 215, 'Individual visit': 235 }],
+  ['Essential Home Care', 'essential', 3, 'Regular house cleaning and upkeep: dusting, vacuuming, mopping, kitchen, bathroom and bedrooms.', { 'Once off': 220, Weekly: 190, Fortnightly: 200 }],
+  ['Home Refresh', 'refresh', 4, 'Everything in Essential Home Care plus linen, laundry folding, appliance exteriors and extra living areas.', { 'Once off': 289, Weekly: 249, Fortnightly: 265 }],
+  ['Home Organisation', 'organisation', 4, 'Decluttering and organising wardrobes, pantries, children’s rooms, linen and storage.', { 'Once off': 329, Quarterly: 299 }],
+  ['Personal Concierge', 'concierge', 3, 'Shopping, errands, bookings, household paperwork and guest preparation.', { 'Once off': 235, Weekly: 205, Fortnightly: 215 }],
 ];
 const MEMBERSHIPS = [['Silver', 650, 10], ['Gold', 950, 15], ['Platinum', 1450, 24]];
 const SPECIALIST = [
@@ -50,7 +50,7 @@ const business = {
   image: [`${SITE}/images/share.jpg`],
   telephone: '+61433284257',
   email: 'support@thehomeprofessionals.com.au',
-  priceRange: 'From $189 per visit',
+  priceRange: 'From $190 per visit',
   address: { '@type': 'PostalAddress', addressLocality: 'Caulfield', addressRegion: 'VIC', addressCountry: 'AU' },
   areaServed: [...SUBURBS.map((s) => `${s}, Melbourne VIC`), 'Melbourne VIC'].map((name) => ({ '@type': 'Place', name })),
   openingHoursSpecification: [
@@ -131,7 +131,7 @@ const link = (name, path, note) => `- [${name}](${SITE}${path}): ${note}`;
 function llmsTxt(home) {
   return `# ${NAME}
 
-> Home cleaning, organising, personal concierge and lifestyle support based in Caulfield, Melbourne, Australia. Led by Neena Hurne, Co-Founder & Director. One team for regular, one-off and monthly support.
+> Home cleaning, organising, personal concierge and lifestyle support based in Caulfield, Melbourne, Australia. Led by Neena Hurne, Co-Founder & Director. One team for once-off, regular and monthly support.
 
 - Phone: 0433 284 257
 - Email: support@thehomeprofessionals.com.au
@@ -140,6 +140,8 @@ function llmsTxt(home) {
 - Areas: ${SUBURBS.join(', ')} and surrounding Melbourne suburbs
 
 ## Packages (AUD)
+
+Exact prices may vary with your home’s size, condition and needs. We’ll confirm your total before your visit.
 
 ${PACKAGES.map(([n, id, h, d, p]) => link(n, `/services.html#${id}`, `${d} ${h}-hour visit: ${Object.entries(p).map(([v, c]) => `${v.toLowerCase()} $${c}`).join(', ')}.`)).join('\n')}
 ${link('Monthly memberships', '/services.html#membership', `${MEMBERSHIPS.map(([t, c, h]) => `${t} $${c.toLocaleString('en-AU')} for up to ${h} hours`).join('; ')}.`)}

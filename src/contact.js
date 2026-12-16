@@ -14,7 +14,7 @@ const VISITS = {
   weekly: 'weekly visits',
   fortnightly: 'fortnightly visits',
   quarterly: 'quarterly visits',
-  individual: 'an individual visit',
+  'once-off': 'a once-off visit',
 };
 const ADDONS = {
   laundry: 'Laundry and ironing',
