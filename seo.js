@@ -18,9 +18,9 @@ const SUBURBS = [
 // [name, anchor, hours per visit, description, { visit type: price }]
 const PACKAGES = [
   ['Essential Home Care', 'essential', 3, 'Regular house cleaning and upkeep: dusting, vacuuming, mopping, kitchen, bathroom and bedrooms.', { 'Once off': 220, Weekly: 190, Fortnightly: 200 }],
-  ['Home Refresh', 'refresh', 4, 'Everything in Essential Home Care plus linen, laundry folding, appliance exteriors and extra living areas.', { 'Once off': 289, Weekly: 249, Fortnightly: 265 }],
-  ['Home Organisation', 'organisation', 4, 'Decluttering and organising wardrobes, pantries, children’s rooms, linen and storage.', { 'Once off': 329, Quarterly: 299 }],
-  ['Personal Concierge', 'concierge', 3, 'Shopping, errands, bookings, household paperwork and guest preparation.', { 'Once off': 235, Weekly: 205, Fortnightly: 215 }],
+  ['Home Refresh', 'refresh', 4, 'Everything in Essential Home Care plus linen, laundry folding, appliance exteriors and extra living areas.', { 'Once off': 290, Weekly: 250, Fortnightly: 270 }],
+  ['Home Organisation', 'organisation', 4, 'Decluttering and organising wardrobes, pantries, children’s rooms, linen and storage.', { 'Once off': 330, Quarterly: 300 }],
+  ['Personal Concierge', 'concierge', 3, 'Shopping, errands, bookings, household paperwork and guest preparation.', { 'Once off': 240, Weekly: 210, Fortnightly: 220 }],
 ];
 const MEMBERSHIPS = [['Silver', 650, 10], ['Gold', 950, 15], ['Platinum', 1450, 24]];
 const SPECIALIST = [
